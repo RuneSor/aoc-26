@@ -1,0 +1,19 @@
+(define (color-index c)
+  (case c ((#\r) 0) ((#\o) 1) ((#\y) 2) ((#\g) 3) ((#\b) 4) ((#\v) 5) (else #f)))
+
+(define (step pos target)
+  (let ((d (modulo (- target pos) 6)))
+    (if (= d 0) 6 d)))
+
+(define (solve port)
+  (let loop ((pos 0) (total 0))
+    (let ((c (read-char port)))
+      (if (eof-object? c)
+          total
+          (let ((t (color-index c)))
+            (if t
+                (loop t (+ total (step pos t)))
+                (loop pos total)))))))   ; skip the trailing newline
+
+(display (call-with-input-file "input.txt" solve))
+(newline)
